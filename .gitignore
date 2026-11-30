@@ -362,3 +362,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /SMITE_dat/.env
+/SMITE_dat/Match
+
+# SmiteData.Api local database
+SmiteData.Api/db/
