@@ -8,7 +8,7 @@ from datetime import timedelta
 import os
 import json
 import threading
-
+import shelve
 from db import db
 from threading import Thread
 from hashlib import md5
@@ -300,7 +300,7 @@ class SMITE(object):
 
 
 class Item:
-    def __init__(self, ActiveFlag, ChildItemId, DeviceName, Glyph, IconId, ItemId, ItemTier, Price, RootItemId, StartingItem, Type, itemIcon_URL, ret_msg):
+    def __init__(self, ActiveFlag, ChildItemId, DeviceName, Glyph, IconId, ItemId, ItemTier, Price, RootItemId, StartingItem, Type, itemIcon_URL, ret_msg, cache_dir='./image_cache'):
         self.ActiveFlag = ActiveFlag
         self.ChildItemId = ChildItemId
         self.DeviceName = DeviceName
@@ -314,12 +314,20 @@ class Item:
         self.Type = Type
         self.itemIcon_URL = itemIcon_URL
         self.ret_msg = ret_msg
-        self.image = self.fetch_image(itemIcon_URL)
-        #print()
+        self.image = self.fetch_image(itemIcon_URL, cache_dir)
         
-    def fetch_image(self, url):
+        
+    def fetch_image(self, url, cache_dir):
+
+        with shelve.open('cache_dir') as cache:
+            
+            if url in cache:
+                return cache[url]
+            
         response = requests.get(url)
         if response.status_code == 200:
+            with shelve.open('cache_dir') as cache:
+                cache[url] = response.content
             return response.content
         else:
             print(f"Failed to fetch the image. {self.DeviceName}: {url}")
@@ -327,5 +335,6 @@ class Item:
     def __str__(self):
         return f"Item: {self.DeviceName} (ID: {self.ItemId}) - Price: {self.Price}"
 
+    
 
 

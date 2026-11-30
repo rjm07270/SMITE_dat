@@ -1,0 +1,48 @@
+@host = http://localhost:5080
+
+### Budget, session and collection status (no API requests)
+GET {{host}}/api/status
+
+### DB counts
+GET {{host}}/api/stats
+
+### Item lookup for the overlay (no API requests)
+GET {{host}}/api/items/by-icon/11040
+
+### Gods
+GET {{host}}/api/gods
+
+### Stored player rows for a match
+GET {{host}}/api/matches/1319907768
+
+### Start a small collection run now (spends up to 50 requests)
+POST {{host}}/api/collection/run?maxRequests=50&refreshStatic=true
+
+### Run history
+GET {{host}}/api/collection/runs
+
+### Sync request count with the server (1 request)
+POST {{host}}/api/collection/sync-usage
+
+### Live: search a player (1 request)
+GET {{host}}/api/live/players/search/stoppedchain240
+
+### Live: players in a match that is in progress (1 request)
+GET {{host}}/api/live/matches/1342722749/players
+
+### SMITE 2: status
+GET {{host}}/api/smite2/status
+
+### SMITE 2: push a match in yourself
+POST {{host}}/api/smite2/matches?source=overlay
+Content-Type: application/json
+
+[{ "matchId": "abc123", "winningTeam": 2, "mode": "Conquest",
+   "players": [ { "team": 1, "godId": "zeus", "itemIds": ["book", "staff"], "relicIds": ["blink"] },
+                { "team": 2, "godId": "ymir", "itemIds": ["breastplate"] } ] }]
+
+### SMITE 2: read it back
+GET {{host}}/api/smite2/matches/abc123
+
+### SMITE 2: pull from the configured source (503 until one is set up)
+POST {{host}}/api/smite2/sync?maxMatches=100
